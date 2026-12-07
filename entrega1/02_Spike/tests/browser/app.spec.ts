@@ -151,9 +151,18 @@ test("M03 guarda coordenadas, exige seleccionar un resultado y permite elegir en
   page,
 }, info) => {
   await register(page, info);
+  await page.getByLabel("Nombre del lugar").fill("Borrador por coordenadas");
+  await page.getByLabel("Latitud", { exact: true }).fill("40");
+  await page.getByLabel("Longitud", { exact: true }).fill("-1");
   await page.getByRole("tab", { name: "Topónimo", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Guardar lugar", exact: true }),
+  ).toBeDisabled();
   await page.getByLabel("Buscar un topónimo").fill("Castellón");
   await page.getByRole("button", { name: "Buscar", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Guardar lugar", exact: true }),
+  ).toBeDisabled();
   await page
     .getByRole("button", {
       name: "Seleccionar Estación de Castellón",

@@ -97,6 +97,7 @@ export interface Prices {
   electric: number | null;
   source: string;
   date?: string;
+  provenance?: Partial<Record<VehicleType, { source: string; date?: string }>>;
   estimated: boolean;
 }
 export interface PricePort {

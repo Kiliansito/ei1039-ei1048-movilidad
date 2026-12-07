@@ -19,9 +19,31 @@ La entrega está organizada en [`entrega1/`](entrega1/README.md).
 ## Entrega 2
 
 - [Informe definitivo de la Entrega 2 (PDF)](output/pdf/Entrega2_Via.pdf)
-- [Commit de la Entrega 2 en `h-14` (`195ddc1`)](https://github.com/Kiliansito/ei1039-ei1048-movilidad/commit/195ddc19b4143a49bb7c1f4b95bc027e81cedbdd)
+- [Seguimiento de la entrega](docs/entrega2/seguimiento.md) y [evidencia de ejecución](docs/entrega2/evidencias/pruebas-it01-rojo.txt)
 
-## Ejecutar
+### Pruebas de la iteración 1
+
+Desde la raíz del repositorio, ejecuta estos comandos en PowerShell con Node.js 24:
+
+```powershell
+$pruebas = Get-ChildItem tests -Filter '*.aceptacion.test.ts' | Select-Object -ExpandProperty FullName
+node --experimental-transform-types --env-file-if-exists=entrega1/02_Spike/.env --test-reporter=spec --test $pruebas
+```
+
+El resultado esperado para esta entrega es de **26 pruebas en rojo** y código de salida 1. Los métodos del SUT mínimo lanzan un error de falta de implementación, tal como pide la fase roja de ATDD.
+
+## Iteración 2: pruebas y SUT
+
+Se reproduce el formato ATDD de IT1 para **HU-08, HU-09, HU-10, HU-11, HU-12 y HU-23**: 43 pruebas en fase roja, SUT mínimo, trazabilidad, UML y evidencia de ejecución. Consulta el [informe de IT2](docs/iteracion2/README.md).
+
+```powershell
+$pruebas = Get-ChildItem tests/it02 -Filter '*.aceptacion.test.ts' | Select-Object -ExpandProperty FullName
+node --experimental-transform-types --test-reporter=spec --test $pruebas
+```
+
+El resultado esperado es **0 pruebas aprobadas y 43 fallidas**, con código de salida 1 por falta de implementación. El comando de IT1 conserva sus 26 pruebas.
+
+## Ejecutar la aplicación
 
 Requiere Node.js 24.16 o superior. Desde la raíz.
 

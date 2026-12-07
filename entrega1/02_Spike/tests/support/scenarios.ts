@@ -319,6 +319,7 @@ scenario("05-I", (f) =>
 scenario("06-V", async (f) => {
   const results = await f.app.searchPlaces("Universitat Jaume I, Castellón");
   assert.ok(results.length);
+  assert.deepEqual(f.state().places, []);
   const selected = results[0];
   const p = f.app.addPlace(f.u.id, { ...selected, name: "UJI" });
   assert.equal(p.lat, selected.lat);
@@ -462,7 +463,7 @@ scenario("15-V", async (f) => {
     validRoute(r);
     assert.equal(
       r.cost,
-      Math.round((r.distance / 1000 / 100) * 6 * 1.6 * 100) / 100,
+      (r.distance * 6 * 1.6) / 100000,
     );
     assert.equal(r.priceSource, "Precio manual");
   }
@@ -482,7 +483,7 @@ scenario("16-V", async (f) => {
     validRoute(r);
     assert.equal(
       r.cost,
-      Math.round((r.distance / 1000 / 100) * 15 * 0.2 * 100) / 100,
+      (r.distance * 15 * 0.2) / 100000,
     );
     assert.equal(r.priceSource, "Precio manual");
   }
@@ -501,7 +502,7 @@ scenario("17-V", async (f) => {
   const r = p.routes[0];
   assert.equal(
     r.calories,
-    Math.round(((3.5 * 3.5 * 70) / 200) * (r.duration / 60)),
+    ((3.5 * 3.5 * 70) / 200) * (r.duration / 60),
   );
 });
 scenario("17-I", (f) => {

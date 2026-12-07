@@ -386,6 +386,11 @@ export class MobilityService {
         "No se ha encontrado una ruta entre estos lugares.",
         422,
       );
+    const unitPrice = vehicle ? (price[vehicle.type] ?? undefined) : undefined;
+    const provenance =
+      unitPrice != null && vehicle
+        ? (price.provenance?.[vehicle.type] ?? price)
+        : undefined;
     const routes: Route[] = raw.map((r) => {
       if (
         !finite(r.distance, 0, 100000000) ||
@@ -407,9 +412,9 @@ export class MobilityService {
         from,
         to,
         vehicle: mode === "car" ? vehicle : undefined,
-        price: vehicle ? (price[vehicle.type] ?? undefined) : undefined,
-        priceSource: price.source,
-        priceDate: price.date,
+        price: unitPrice,
+        priceSource: provenance?.source,
+        priceDate: provenance?.date,
         estimated: true,
         calculatedAt: new Date().toISOString(),
       };
