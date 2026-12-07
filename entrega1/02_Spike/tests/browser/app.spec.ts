@@ -306,26 +306,40 @@ test("M08 recupera la copia histórica y permite buscar y cancelar su eliminaci�
   await page.reload();
   await expect(page.getByRole("listitem")).toContainText("Camino a clase");
   await page.getByRole("button", { name: "Eliminar", exact: true }).click();
-  await page.getByRole("button", { name: "Confirmar eliminación", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Confirmar eliminación", exact: true })
+    .click();
   await expect(page.getByRole("listitem")).toHaveCount(0);
 });
 
-test("HU-19 un cálculo solo se puede guardar desde la sesión que lo realizó", async ({ page, playwright }, info) => {
+test("HU-19 un cálculo solo se puede guardar desde la sesión que lo realizó", async ({
+  page,
+  playwright,
+}, info) => {
   await register(page, info);
   await endpoints(page);
-  const finished = page.waitForResponse((response) =>
-    response.url().endsWith("/api/plan") && response.request().method() === "POST",
+  const finished = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/plan") &&
+      response.request().method() === "POST",
   );
   await plan(page);
   const { planId } = await (await finished).json();
   const secondSession = await playwright.request.newContext({
     baseURL: page.url(),
-    extraHTTPHeaders: { "X-Via-Client": "web", "X-Via-Test-Scope": info.testId + info.project.name },
+    extraHTTPHeaders: {
+      "X-Via-Client": "web",
+      "X-Via-Test-Scope": info.testId + info.project.name,
+    },
   });
   try {
-    const login = await secondSession.post("/api/auth/login", { data: { email: emailFor(info), password } });
+    const login = await secondSession.post("/api/auth/login", {
+      data: { email: emailFor(info), password },
+    });
     expect(login.ok()).toBe(true);
-    const rejected = await secondSession.post("/api/routes", { data: { planId, index: 0, name: "Otro cálculo" } });
+    const rejected = await secondSession.post("/api/routes", {
+      data: { planId, index: 0, name: "Otro cálculo" },
+    });
     expect(rejected.status()).toBe(400);
     await save(page);
   } finally {

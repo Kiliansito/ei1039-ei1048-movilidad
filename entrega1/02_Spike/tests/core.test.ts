@@ -448,7 +448,11 @@ test("PI-19-V conserva el cálculo original si cambia el resultado devuelto", as
 
   route.geometry[0][0] = 123;
   route.duration = 0;
-  const saved = app.saveRoute(user.id, { planId: plan.planId, index: 0, name: "Camino a clase" });
+  const saved = app.saveRoute(user.id, {
+    planId: plan.planId,
+    index: 0,
+    name: "Camino a clase",
+  });
 
   assert.deepEqual(saved.geometry, original.geometry);
   assert.equal(saved.duration, original.duration);

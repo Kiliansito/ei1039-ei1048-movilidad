@@ -1119,14 +1119,12 @@ function Result() {
               : "Selecciona un vehículo para estimar el coste con su consumo."}
           </p>
         )}
-        {route.mode === "car" &&
-          route.cost === null &&
-          app.plan?.preference === "cheapest" && (
-            <p>
-              No se puede comparar el coste sin un vehículo y un precio
-              disponible. Las alternativas se ordenan por distancia.
-            </p>
-          )}
+        {app.plan?.effectivePreference !== app.plan?.preference && (
+          <p>
+            No se puede comparar el coste sin un vehículo y un precio
+            disponible. Las alternativas se ordenan por distancia.
+          </p>
+        )}
       </section>
       {route.mode === "car" && app.plan?.price && (
         <section aria-label="Precios utilizados en la consulta">
@@ -1218,14 +1216,25 @@ function SavedRoutes({ state }: { state: State }) {
           <MapView route={route} />
           <div className="record">
             <h3>Cálculo histórico</h3>
+            <RouteSummary route={route} />
             <p>
               Se muestran el trazado y las medidas que guardaste. Consultar esta
               ruta no vuelve a calcularla.
             </p>
-            {route.mode === "car" && (
-              <small>
+            {route.calculatedAt && (
+              <p>
+                Fecha del cálculo:{" "}
+                <time dateTime={route.calculatedAt}>
+                  {new Date(route.calculatedAt).toLocaleString("es-ES")}
+                </time>
+              </p>
+            )}
+            {route.mode === "car" && route.price != null && (
+              <p>
+                Precio aplicado al guardar: {number(route.price, 4)}{" "}
+                {route.vehicle?.type === "electric" ? "€/kWh" : "€/l"}.{" "}
                 {route.priceSource} {route.priceDate}
-              </small>
+              </p>
             )}
           </div>
         </section>

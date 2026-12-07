@@ -100,6 +100,13 @@ export interface Prices {
   provenance?: Partial<Record<VehicleType, { source: string; date?: string }>>;
   estimated: boolean;
 }
+export interface RoutePlan {
+  routes: Route[];
+  planId: string;
+  price: Prices;
+  preference: Preference;
+  effectivePreference: Preference;
+}
 export interface PricePort {
   current(): Promise<Prices>;
 }
