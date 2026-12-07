@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MobilityService } from "../src/services.ts";
 import { SqliteRepository } from "../src/repository.ts";
+import { PublicPrices } from "../src/adapters/providers.ts";
 const fixture = () => {
   const repo = new SqliteRepository(":memory:");
   const routing = {
@@ -47,6 +48,38 @@ const fixture = () => {
   });
   return { repo, app, user };
 };
+test("PI-16-V2 aplica el precio de REE en €/kWh con la fecha de su serie", async (t) => {
+  const { app, user, repo } = fixture();
+  t.after(() => repo.close());
+  app.prices = new PublicPrices({
+    async json(url: string) {
+      if (url.includes("Carburantes"))
+        return {
+          Fecha: "22/09/2026",
+          ListaEESSPrecio: [{ "Precio Gasolina 95 E5": "1,60" }],
+        };
+      return {
+        included: [{
+          type: "Precio mercado spot",
+          attributes: { values: [{ value: 200, datetime: "2026-09-23T09:00:00+02:00" }] },
+        }],
+      };
+    },
+  });
+  const vehicle = app.saveVehicle(user.id, { name: "Eléctrico", type: "electric", consumption: 15 });
+
+  const { routes: [route] } = await app.plan(user.id, {
+    from: { name: "Centro", lat: 39, lon: 0 },
+    to: { name: "UJI", lat: 39.1, lon: 0.1 },
+    mode: "car",
+    vehicleId: vehicle.id,
+  });
+
+  assert.equal(route.price, 0.2);
+  assert.equal(route.cost, 0.3);
+  assert.match(route.priceSource ?? "", /^REE/);
+  assert.equal(route.priceDate, "2026-09-23");
+});
 test("Given new email When registering Then account is created; duplicate rejected", () => {
   const { app, user } = fixture();
   assert.equal(user.name, "Ana");
