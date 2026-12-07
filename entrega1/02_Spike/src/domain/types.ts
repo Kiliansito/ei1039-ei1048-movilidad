@@ -37,6 +37,7 @@ export interface Route {
   cost: number | null;
   calories: number;
   mode: Mode;
+  criterion?: { requested: Preference; applied: Preference };
   from?: Place;
   to?: Place;
   vehicle?: Vehicle;

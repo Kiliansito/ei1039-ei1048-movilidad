@@ -32,7 +32,7 @@ Se han superado las ocho comprobaciones el 15 de octubre de 2026. La salida se c
 | GET `api.openrouteservice.org/geocode/search` | `api_key`, `text`, `size` y `lang` | GeoJSON con candidatos en `features`, sus nombres y `geometry.coordinates` |
 | GET `api.openrouteservice.org/geocode/reverse` | `api_key`, `point.lat`, `point.lon`, `size` y `lang` | GeoJSON con lugares cercanos al punto |
 | POST `api.openrouteservice.org/v2/directions/{profile}/geojson` | Clave en `Authorization` y JSON con `coordinates`, `preference`, `instructions` y `language` | GeoJSON con trazado, `summary.distance`, `summary.duration` e indicaciones |
-| GET `sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/` | Sin clave | JSON con `Fecha`, `ListaEESSPrecio` y precios como texto con coma decimal |
+| GET `energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/` | Sin clave | JSON con `Fecha`, `ListaEESSPrecio` y precios como texto con coma decimal |
 | GET `apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real` | `start_date`, `end_date` y `time_trunc` | JSON con las series de `included`, sus valores y fechas |
 | GET `tile.openstreetmap.org/{z}/{x}/{y}.png` | Nivel de zoom y posición de la imagen | Imagen PNG para mostrar en Leaflet |
 
@@ -66,6 +66,6 @@ Para la demostración de Node.js y SQLite se usan los formularios que ya tiene l
 
 - [Geocodificación de OpenRouteService](https://giscience.github.io/openrouteservice/api-reference/endpoints/geocoder/)
 - [Rutas de OpenRouteService](https://giscience.github.io/openrouteservice/api-reference/endpoints/directions/)
-- [Operaciones del servicio de carburantes](https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/help)
+- [Operaciones del servicio de carburantes](https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/help)
 - [Documentación de REData](https://www.ree.es/es/datos/apidatos)
 - [Uso de las imágenes de OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/)

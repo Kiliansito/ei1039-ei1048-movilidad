@@ -119,8 +119,8 @@ class ViewModel {
     await this.refresh();
     this.set({ notice: "Elemento eliminado.", plan: null });
   }
-  async favorite(kind: Collection, id: string) {
-    await api(`/${kind}/${id}/favorite`, "PATCH", {});
+  async favorite(kind: Collection, id: string, favorite: boolean) {
+    await api(`/${kind}/${id}/favorite`, "PATCH", { favorite });
     await this.refresh();
     this.set({ notice: "Favorito actualizado." });
   }

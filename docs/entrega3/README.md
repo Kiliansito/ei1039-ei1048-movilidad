@@ -40,4 +40,6 @@ El equipo solicitó a OpenAI Codex localizar IT3 e IT4, usar el material docente
 
 ## Resultado de la verificación
 
-El 7 de diciembre de 2026 se compiló el cliente y pasaron 47 pruebas locales, 18 de integración con dobles, 14 de aceptación con SQLite y 34 de navegador (17 flujos en dos perfiles). También se reprodujeron los 26 y 43 fallos esperados del SUT inicial. La consulta real a REE pasó y el REST de MITECO devolvió HTTP 503. Quedan pendientes los escenarios con OpenRouteService real, que requieren `ORS_API_KEY`. [Catálogo de carburantes de MITECO](https://catalogo.datosabiertos.miteco.gob.es/catalogo/es/dataset/214e0895-b3aa-4662-8ebe-18134c21fb45/resource/fd2c73b4-c71e-474e-85fb-e572fb090718)
+El 7 de diciembre de 2026 se compiló el cliente y pasaron 48 pruebas locales, 18 de integración con dobles, 14 de aceptación con SQLite y 34 de navegador (17 flujos en dos perfiles). También se reprodujeron los 26 y 43 fallos esperados del SUT inicial.
+
+Pasaron las consultas reales de precios a MITECO y REE y la descarga de una tesela de OpenStreetMap. Los escenarios con OpenRouteService real requieren configurar `ORS_API_KEY`. [Documentación oficial del servicio de carburantes](https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/help)

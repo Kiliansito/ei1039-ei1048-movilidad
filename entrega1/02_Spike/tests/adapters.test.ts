@@ -88,10 +88,12 @@ test("Una respuesta de carburantes mal formada conserva el precio válido de REE
     async json(url: string) {
       if (url.includes("Carburantes")) return { ListaEESSPrecio: {} };
       return {
-        included: [{
-          type: "Precio mercado spot",
-          attributes: { values: [{ value: 200, datetime: "2026-12-07" }] },
-        }],
+        included: [
+          {
+            type: "Precio mercado spot",
+            attributes: { values: [{ value: 200, datetime: "2026-12-07" }] },
+          },
+        ],
       };
     },
   });

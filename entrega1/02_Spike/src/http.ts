@@ -149,8 +149,14 @@ export function createApi(app: MobilityService, configured: boolean) {
       );
       if (match) {
         const [, kind, itemId, favorite] = match;
-        if (favorite && method === "PATCH")
-          return reply(res, 200, app.favorite(id, kind as Collection, itemId));
+        if (favorite && method === "PATCH") {
+          const input = await body(req);
+          return reply(
+            res,
+            200,
+            app.favorite(id, kind as Collection, itemId, input.favorite),
+          );
+        }
         if (!favorite && method === "DELETE") {
           app.remove(id, kind as Collection, itemId);
           return reply(res, 200, { ok: true });

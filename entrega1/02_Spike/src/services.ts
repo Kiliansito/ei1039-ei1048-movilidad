@@ -45,7 +45,13 @@ const verify = (password: string, hash: string) => {
 export class MobilityService {
   private plans = new Map<
     string,
-    { userId: string; sessionHash?: string; routes: Route[]; expires: number }
+    {
+      userId: string;
+      sessionHash?: string;
+      routes: Route[];
+      criterion: NonNullable<Route["criterion"]>;
+      expires: number;
+    }
   >();
   repo: RepositoryPort;
   routing?: RoutingPort;
@@ -224,9 +230,11 @@ export class MobilityService {
     if (kind === "vehicles" && this.prefs(id).vehicleId === itemId)
       this.preferences(id, { vehicleId: null });
   }
-  favorite(id: string, kind: Collection, itemId: string) {
+  favorite(id: string, kind: Collection, itemId: string, favorite?: boolean) {
     const item = this.owned(id, kind, itemId);
-    item.favorite = !item.favorite;
+    if (favorite !== undefined && typeof favorite !== "boolean")
+      throw new AppError("El estado de favorito debe ser un valor booleano.");
+    item.favorite = favorite ?? !item.favorite;
     this.repo.put(id, kind, item);
     return item;
   }
@@ -459,6 +467,7 @@ export class MobilityService {
       userId: id,
       sessionHash: sessionToken ? digest(sessionToken) : undefined,
       routes: structuredClone(routes),
+      criterion: { requested: preference, applied: effectivePreference },
       expires: Date.now() + 3600000,
     });
     return { routes, preference, effectivePreference, price, planId };
@@ -479,9 +488,11 @@ export class MobilityService {
     const r = {
       ...input,
       id: randomUUID(),
+      criterion: { ...plan.criterion },
       name: text(
-        request.name ??
-          `${input.from?.name ?? "Origen"} → ${input.to?.name ?? "Destino"}`,
+        request.name === undefined
+          ? `${input.from?.name ?? "Origen"} → ${input.to?.name ?? "Destino"}`
+          : request.name,
       ),
       favorite: false,
     };

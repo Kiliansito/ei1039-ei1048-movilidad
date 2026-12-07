@@ -558,7 +558,10 @@ scenario("19-V", async (f) => {
   assert.equal(saved.distance, p.routes[0].distance);
   assert.equal(saved.duration, p.routes[0].duration);
   assert.equal(saved.calculatedAt, p.routes[0].calculatedAt);
-  assert.deepEqual(saved.criterion, { requested: p.preference, applied: p.effectivePreference });
+  assert.deepEqual(saved.criterion, {
+    requested: p.preference,
+    applied: p.effectivePreference,
+  });
   assert.deepEqual(f.state().routes, [persisted(saved)]);
 });
 scenario("19-I", (f) =>
