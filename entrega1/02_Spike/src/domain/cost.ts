@@ -7,25 +7,23 @@ const strategies = {
     weight: number,
     vehicle: Vehicle | undefined,
     prices: Prices,
-  ) => ({
-    cost:
-      !vehicle || prices[vehicle.type] == null
-        ? null
-        : Math.round(
-            (distance / 1000 / 100) *
-              vehicle.consumption *
-              prices[vehicle.type]! *
-              100,
-          ) / 100,
-    calories: 0,
-  }),
+  ) => {
+    const price = vehicle ? prices[vehicle.type] : null;
+    return {
+      cost:
+        vehicle && price != null && Number.isFinite(price)
+          ? (distance * vehicle.consumption * price) / 100000
+          : null,
+      calories: 0,
+    };
+  },
   bike: (distance: number, duration: number, weight: number) => ({
     cost: 0,
-    calories: Math.round(((6.8 * 3.5 * weight) / 200) * (duration / 60)),
+    calories: ((6.8 * 3.5 * weight) / 200) * (duration / 60),
   }),
   foot: (distance: number, duration: number, weight: number) => ({
     cost: 0,
-    calories: Math.round(((3.5 * 3.5 * weight) / 200) * (duration / 60)),
+    calories: ((3.5 * 3.5 * weight) / 200) * (duration / 60),
   }),
 };
 export function estimate(

@@ -188,8 +188,14 @@ function NewPlace({ state }: { state: State }) {
     [lat, setLat] = useState(""),
     [lon, setLon] = useState(""),
     [query, setQuery] = useState("");
-  const [results, setResults] = useState<GeocodedPlace[] | null>(null),
+  const [search, setSearch] = useState<{
+      query: string;
+      places: GeocodedPlace[];
+    } | null>(null),
     [point, setPoint] = useState<{ lat: number; lon: number }>();
+  const [selectedToponym, setSelectedToponym] = useState<GeocodedPlace>();
+  const byToponym = method === "toponym";
+  const results = search?.query === query ? search.places : null;
   function choose(place: GeocodedPlace) {
     setName(place.name);
     setLat(String(place.lat));
@@ -214,7 +220,18 @@ function NewPlace({ state }: { state: State }) {
             role="tab"
             aria-selected={method === key}
             aria-controls="place-fields"
-            onClick={() => setMethod(key)}
+            onClick={() => {
+              if (method === key) return;
+              setMethod(key);
+              setSelectedToponym(undefined);
+              setSearch(null);
+              if (key === "toponym") {
+                setName("");
+                setLat("");
+                setLon("");
+                setPoint(undefined);
+              }
+            }}
           >
             {label}
           </button>
@@ -226,15 +243,23 @@ function NewPlace({ state }: { state: State }) {
           aria-label="Búsqueda de lugares por nombre"
           onSubmit={(e) =>
             submit(e, async () => {
-              setResults(null);
-              setResults(await api("/search?q=" + encodeURIComponent(query)));
+              setSearch(null);
+              setSelectedToponym(undefined);
+              const places = await api<GeocodedPlace[]>(
+                "/search?q=" + encodeURIComponent(query),
+              );
+              setSearch({ query, places });
             })
           }
         >
           <Field label="Buscar un topónimo">
             <input
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setSearch(null);
+                setSelectedToponym(undefined);
+              }}
               required
               maxLength={200}
             />
@@ -253,7 +278,10 @@ function NewPlace({ state }: { state: State }) {
                 key={i}
                 className="secondary"
                 aria-label={`Seleccionar ${p.name}`}
-                onClick={() => choose(p)}
+                onClick={() => {
+                  setSelectedToponym(p);
+                  choose(p);
+                }}
               >
                 {p.name}
               </button>
@@ -268,6 +296,7 @@ function NewPlace({ state }: { state: State }) {
         aria-label="Guardar un lugar"
         onSubmit={(e) =>
           submit(e, async () => {
+            if (byToponym && !selectedToponym) return;
             await vm.save(
               "/places",
               { name, lat: Number(lat), lon: Number(lon) },
@@ -277,7 +306,8 @@ function NewPlace({ state }: { state: State }) {
             setLat("");
             setLon("");
             setPoint(undefined);
-            setResults(null);
+            setSearch(null);
+            setSelectedToponym(undefined);
           })
         }
       >
@@ -298,6 +328,7 @@ function NewPlace({ state }: { state: State }) {
               min={-90}
               max={90}
               step="any"
+              readOnly={byToponym}
               required
             />
           </Field>
@@ -309,6 +340,7 @@ function NewPlace({ state }: { state: State }) {
               min={-180}
               max={180}
               step="any"
+              readOnly={byToponym}
               required
             />
           </Field>
@@ -316,22 +348,29 @@ function NewPlace({ state }: { state: State }) {
         <MapView
           places={state.places}
           point={point}
-          onPick={(a, b) => {
-            setLat(a.toFixed(6));
-            setLon(b.toFixed(6));
-            setPoint({ lat: a, lon: b });
-          }}
-          onPlace={choose}
+          onPick={
+            byToponym
+              ? undefined
+              : (a, b) => {
+                  setLat(a.toFixed(6));
+                  setLon(b.toFixed(6));
+                  setPoint({ lat: a, lon: b });
+                }
+          }
+          onPlace={byToponym ? undefined : choose}
         />
         <small>
-          Selecciona un punto en el mapa o escribe sus coordenadas. El lugar se
-          añade cuando confirmas el guardado.
+          {byToponym
+            ? "Selecciona un resultado de la búsqueda y confirma el guardado."
+            : "Selecciona un punto en el mapa o escribe sus coordenadas y confirma el guardado."}
         </small>
         <div className="actions">
           <a className="button secondary" href="#lugares">
             Cancelar
           </a>
-          <button>Guardar lugar</button>
+          <button disabled={byToponym && !selectedToponym}>
+            Guardar lugar
+          </button>
         </div>
       </form>
     </section>
@@ -556,11 +595,16 @@ function PriceDetails({ prices }: { prices: Prices }) {
                 ? "No disponible"
                 : `${number(prices[key]!, 4)} ${unit}`}
             </p>
+            {prices.provenance?.[key] && (
+              <small>
+                {prices.provenance[key].source} · {prices.provenance[key].date}
+              </small>
+            )}
           </div>
         ))}
       </div>
-      <p>{prices.source}</p>
-      {prices.date && <small>{prices.date}</small>}
+      {!prices.provenance && <p>{prices.source}</p>}
+      {!prices.provenance && prices.date && <small>{prices.date}</small>}
       <small>
         {prices.source === "Precio manual"
           ? "Usas los precios que has introducido en Preferencias."

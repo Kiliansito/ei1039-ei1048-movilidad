@@ -59,16 +59,26 @@ test("PI-16-V2 aplica el precio de REE en €/kWh con la fecha de su serie", asy
           ListaEESSPrecio: [{ "Precio Gasolina 95 E5": "1,60" }],
         };
       return {
-        included: [{
-          type: "Precio mercado spot",
-          attributes: { values: [{ value: 200, datetime: "2026-09-23T09:00:00+02:00" }] },
-        }],
+        included: [
+          {
+            type: "Precio mercado spot",
+            attributes: {
+              values: [{ value: 200, datetime: "2026-09-23T09:00:00+02:00" }],
+            },
+          },
+        ],
       };
     },
   });
-  const vehicle = app.saveVehicle(user.id, { name: "Eléctrico", type: "electric", consumption: 15 });
+  const vehicle = app.saveVehicle(user.id, {
+    name: "Eléctrico",
+    type: "electric",
+    consumption: 15,
+  });
 
-  const { routes: [route] } = await app.plan(user.id, {
+  const {
+    routes: [route],
+  } = await app.plan(user.id, {
     from: { name: "Centro", lat: 39, lon: 0 },
     to: { name: "UJI", lat: 39.1, lon: 0.1 },
     mode: "car",

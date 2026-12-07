@@ -204,7 +204,9 @@ export class OrsAdapter implements RoutingPort, GeocodingPort {
 export class PublicPrices implements PricePort {
   constructor(private http: HttpPort = new FetchHttp()) {}
   async current(): Promise<Prices> {
-    const date = new Date().toISOString().slice(0, 10);
+    const date = new Date().toLocaleDateString("sv-SE", {
+      timeZone: "Europe/Madrid",
+    });
     const [fuel, power] = await Promise.allSettled([
       this.http.json(
         "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
@@ -230,23 +232,42 @@ export class PublicPrices implements PricePort {
       e?.included?.find((s: any) =>
         String(s.type).toLowerCase().includes("spot"),
       );
-    const values = (series?.attributes?.values ?? [])
-      .map((v: any) => v.value)
-      .filter((v: any) => typeof v === "number" && Number.isFinite(v));
-    const electric = mean(values);
+    const values: { value: number; datetime?: string }[] = (
+      series?.attributes?.values ?? []
+    ).filter((v: any) => Number.isFinite(v?.value));
+    const electricity = mean(values.map((v) => v.value));
+    const petrol = fuelMean("Precio Gasolina 95 E5");
+    const diesel = fuelMean("Precio Gasoleo A");
+    const fuelSource = "MITECO · media nacional de estaciones";
+    const electricSource =
+      "REE · media diaria mayorista, sin impuestos ni peajes";
+    const fuelDate = typeof f?.Fecha === "string" ? f.Fecha : date;
+    const electricDate =
+      values
+        .find((v) => typeof v.datetime === "string")
+        ?.datetime?.slice(0, 10) ?? date;
     return {
-      petrol: fuelMean("Precio Gasolina 95 E5"),
-      diesel: fuelMean("Precio Gasoleo A"),
-      electric: electric == null ? null : electric / 1000,
+      petrol,
+      diesel,
+      electric: electricity == null ? null : electricity / 1000,
       source: [
-        f
-          ? "MITECO · media nacional de estaciones"
+        petrol != null || diesel != null
+          ? fuelSource
           : "Carburantes no disponibles",
-        series
-          ? "REE · media diaria mayorista, sin impuestos ni peajes"
-          : "Electricidad no disponible",
+        electricity != null ? electricSource : "Electricidad no disponible",
       ].join(" / "),
-      date: f?.Fecha ?? date,
+      date: f?.Fecha ?? electricDate,
+      provenance: {
+        ...(petrol != null && {
+          petrol: { source: fuelSource, date: fuelDate },
+        }),
+        ...(diesel != null && {
+          diesel: { source: fuelSource, date: fuelDate },
+        }),
+        ...(electricity != null && {
+          electric: { source: electricSource, date: electricDate },
+        }),
+      },
       estimated: true,
     };
   }
