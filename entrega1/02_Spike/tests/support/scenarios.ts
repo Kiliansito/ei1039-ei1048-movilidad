@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { DatabaseSync } from "node:sqlite";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { MobilityService } from "../../src/services.ts";
 import { SqliteRepository } from "../../src/repository.ts";
 import {
@@ -26,6 +26,7 @@ import type {
   RoutingPort,
   GeocodingPort,
   PricePort,
+  Route,
 } from "../../src/domain/types.ts";
 
 export type Dependencies = {
@@ -182,6 +183,29 @@ class Fixture {
       this.app.saveRoute(this.u.id, { planId: p.planId, index: 0, name }),
     );
   }
+  historical(name = "Camino a clase", owner = this.u.id) {
+    const snapshot = {
+      id: randomUUID(),
+      name,
+      mode: "car",
+      geometry: [
+        [-0.0513, 39.9864],
+        [-0.0684, 39.9946],
+      ],
+      distance: 4200,
+      duration: 720,
+      steps: [],
+      favorite: false,
+      cost: 0.4032,
+      calories: 0,
+      price: 1.6,
+      priceSource: "Precio manual",
+      priceDate: "2026-11-18",
+      calculatedAt: "2026-11-18T12:00:00Z",
+    } satisfies Route;
+    this.repo.put(owner, "routes", snapshot);
+    return snapshot;
+  }
 }
 
 const persisted = <T>(value: T): T => JSON.parse(JSON.stringify(value));
@@ -329,7 +353,10 @@ scenario("06-V", async (f) => {
 });
 scenario("06-I", async (f) => {
   const before = f.state();
-  await assert.rejects(() => f.app.searchPlaces("   "));
+  await assert.rejects(
+    () => f.app.searchPlaces("   "),
+    (e) => e instanceof AppError && e.status === 400,
+  );
   assert.deepEqual(f.state(), before);
 });
 scenario("07-V", (f) => {
@@ -461,10 +488,7 @@ scenario("15-V", async (f) => {
   const p = await f.plan("car");
   for (const r of p.routes) {
     validRoute(r);
-    assert.equal(
-      r.cost,
-      (r.distance * 6 * 1.6) / 100000,
-    );
+    assert.equal(r.cost, (r.distance * 6 * 1.6) / 100000);
     assert.equal(r.priceSource, "Precio manual");
   }
 });
@@ -481,10 +505,7 @@ scenario("16-V", async (f) => {
   const p = await f.plan("car", "electric");
   for (const r of p.routes) {
     validRoute(r);
-    assert.equal(
-      r.cost,
-      (r.distance * 15 * 0.2) / 100000,
-    );
+    assert.equal(r.cost, (r.distance * 15 * 0.2) / 100000);
     assert.equal(r.priceSource, "Precio manual");
   }
 });
@@ -500,10 +521,7 @@ scenario("16-I", (f) => {
 scenario("17-V", async (f) => {
   const p = await f.plan();
   const r = p.routes[0];
-  assert.equal(
-    r.calories,
-    ((3.5 * 3.5 * 70) / 200) * (r.duration / 60),
-  );
+  assert.equal(r.calories, ((3.5 * 3.5 * 70) / 200) * (r.duration / 60));
 });
 scenario("17-I", (f) => {
   f.places();
@@ -550,48 +568,40 @@ scenario("19-I", (f) =>
     }),
   ),
 );
-scenario("20-V", async (f) => {
-  const saved = await f.saved();
+scenario("20-V", (f) => {
+  const saved = f.historical();
   f.reopen();
-  assert.deepEqual(f.app.stateForSession(f.token).routes, [saved]);
+  const app = new MobilityService({ repo: f.repo });
+  assert.deepEqual(app.stateForSession(f.token).routes, [saved]);
 });
-scenario("20-I", async (f) => {
-  await f.saved();
+scenario("20-I", (f) => {
+  f.historical();
   assert.throws(
     () => f.app.stateForSession("S0"),
     (e) => e instanceof AppError && e.status === 401,
   );
 });
-scenario("21-V", async (f) => {
-  const a = await f.saved(),
-    b = await f.saved("Paseo");
+scenario("21-V", (f) => {
+  f.places();
+  f.vehicle();
+  const a = f.historical(),
+    b = f.historical("Paseo");
   const before = f.state();
   f.app.remove(f.u.id, "routes", a.id);
   assert.deepEqual(f.state().routes, [b]);
   assert.deepEqual(f.state().places, before.places);
   assert.deepEqual(f.state().vehicles, before.vehicles);
 });
-scenario("21-I", async (f) => {
+scenario("21-I", (f) => {
   const l = f.other();
-  const p = await f.plan();
-  const otherPlan = await f.app.plan(l.id, {
-    from: f.app.addPlace(l.id, { name: "Centro", lat: 39.9864, lon: -0.0513 })
-      .id,
-    to: f.app.addPlace(l.id, { name: "UJI", lat: 39.9946, lon: -0.0684 }).id,
-    mode: "foot",
-  });
-  const foreign = f.app.saveRoute(l.id, {
-    planId: otherPlan.planId,
-    index: 0,
-    name: "Camino al trabajo",
-  });
+  const foreign = f.historical("Camino al trabajo", l.id);
   unchanged(f, () => f.app.remove(f.u.id, "routes", foreign.id));
-  assert.deepEqual(f.app.state(l.id).routes, [persisted(foreign)]);
+  assert.deepEqual(f.app.state(l.id).routes, [foreign]);
 });
-scenario("22-V", async (f) => {
+scenario("22-V", (f) => {
   const places = f.places(),
     vehicles = [f.vehicle(), f.vehicle("electric")],
-    routes = [await f.saved(), await f.saved("Paseo")];
+    routes = [f.historical(), f.historical("Paseo")];
   for (const [kind, list] of [
     ["places", places],
     ["vehicles", vehicles],
@@ -607,8 +617,21 @@ scenario("22-V", async (f) => {
   assert.equal(f.state().places[0].favorite, true);
   assert.equal(f.state().vehicles[0].favorite, true);
   assert.equal(f.state().routes[0].favorite, true);
+  for (const [kind, list] of [
+    ["places", places],
+    ["vehicles", vehicles],
+    ["routes", routes],
+  ] as const) {
+    f.app.favorite(f.u.id, kind, list[1].id);
+    const entries = f.repo.list(f.u.id, kind);
+    assert.deepEqual(
+      entries.map((x) => x.id),
+      list.map((x) => x.id),
+    );
+    assert.ok(entries.every((x) => !x.favorite));
+  }
 });
-scenario("22-I", async (f) => {
+scenario("22-I", (f) => {
   const l = f.other();
   const place = f.app.addPlace(l.id, {
       name: "Estación",
@@ -620,17 +643,7 @@ scenario("22-I", async (f) => {
       type: "diesel",
       consumption: 8,
     });
-  const p = await f.plan();
-  const otherPlan = await f.app.plan(l.id, {
-    from: place.id,
-    to: f.app.addPlace(l.id, { name: "UJI", lat: 39.9946, lon: -0.0684 }).id,
-    mode: "foot",
-  });
-  const route = f.app.saveRoute(l.id, {
-    planId: otherPlan.planId,
-    index: 0,
-    name: "Camino al trabajo",
-  });
+  const route = f.historical("Camino al trabajo", l.id);
   const before = f.app.state(l.id);
   for (const [kind, x] of [
     ["places", place],
@@ -798,7 +811,7 @@ scenario("26-I", (f) => {
 assert.equal(cases.length, 52);
 assert.equal(new Set(cases.map((c) => c.id)).size, 52);
 export function registerScenarios(
-  kind: "aceptacion" | "integracion",
+  kind: "aceptacion" | "aceptacion-local" | "integracion",
   dependencies: Dependencies,
 ) {
   const titles = new Map(
@@ -823,10 +836,27 @@ export function registerScenarios(
     "23",
     "24",
   ]);
+  const local = new Set([
+    "06-I",
+    "13-V",
+    "13-I",
+    "15-I",
+    "16-I",
+    "17-I",
+    "18-I",
+    "19-I",
+    "20-V",
+    "20-I",
+    "21-V",
+    "21-I",
+    "22-V",
+    "22-I",
+  ]);
   for (const c of cases) {
     if (kind === "integracion" && !external.has(c.id.slice(0, 2))) continue;
+    if (kind === "aceptacion-local" && !local.has(c.id)) continue;
     test(
-      `${kind === "aceptacion" ? "PA" : "PI"}-${c.id} ${titles.get(c.id)}`,
+      `${kind === "integracion" ? "PI" : "PA"}-${c.id} ${titles.get(c.id)}`,
       { timeout: 120000 },
       async (t) => {
         const f = new Fixture(dependencies, !c.fresh);

@@ -18,6 +18,7 @@
     "test:local": "node --import tsx --test tests/core.test.ts tests/persistence.test.ts tests/security.test.ts tests/adapters.test.ts",
     "test:integration": "node --import tsx --test tests/integration.test.ts",
     "test:acceptance": "node --import tsx --env-file-if-exists=.env --test tests/acceptance.test.ts",
+    "test:acceptance:local": "node --import tsx --test tests/acceptance-local.test.ts",
     "test:all": "npm test && npm run build && npm run test:e2e",
     "check:tests": "tsc --project tsconfig.tests.json --noEmit",
     "spike:apis": "node --import tsx --env-file-if-exists=.env --test tests/live.test.ts"
