@@ -37,6 +37,7 @@ export interface Route {
   cost: number | null;
   calories: number;
   mode: Mode;
+  criterion?: { requested: Preference; applied: Preference };
   from?: Place;
   to?: Place;
   vehicle?: Vehicle;
@@ -99,6 +100,13 @@ export interface Prices {
   date?: string;
   provenance?: Partial<Record<VehicleType, { source: string; date?: string }>>;
   estimated: boolean;
+}
+export interface RoutePlan {
+  routes: Route[];
+  planId: string;
+  price: Prices;
+  preference: Preference;
+  effectivePreference: Preference;
 }
 export interface PricePort {
   current(): Promise<Prices>;

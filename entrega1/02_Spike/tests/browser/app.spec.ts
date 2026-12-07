@@ -1,5 +1,4 @@
 import { test, expect, type Page, type TestInfo } from "@playwright/test";
-import { mkdirSync } from "node:fs";
 const password = "RutaSegura2026";
 const emailFor = (info: TestInfo) =>
   `ana-${info.testId.replace(/[^a-z0-9]/gi, "").slice(-20)}-${info.project.name}@example.com`;
@@ -16,9 +15,8 @@ test.afterEach(async ({ page }) => {
   ).toBe(true);
 });
 async function shot(page: Page, code: string, info: TestInfo) {
-  mkdirSync("../06_Comprobaciones/capturas", { recursive: true });
   await page.screenshot({
-    path: `../06_Comprobaciones/capturas/${code}-${info.project.name}.png`,
+    path: info.outputPath(`${code}.png`),
     fullPage: true,
   });
 }
@@ -300,11 +298,54 @@ test("M08 recupera la copia histórica y permite buscar y cancelar su eliminaci�
   await expect(
     page.getByText("Cálculo histórico", { exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByText("Criterio aplicado: Más rápida", { exact: true }),
+  ).toBeVisible();
   await shot(page, "M08", info);
   await page.getByRole("button", { name: "Eliminar", exact: true }).click();
   await page.getByRole("button", { name: "Cancelar", exact: true }).click();
   await page.reload();
   await expect(page.getByRole("listitem")).toContainText("Camino a clase");
+  await page.getByRole("button", { name: "Eliminar", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Confirmar eliminación", exact: true })
+    .click();
+  await expect(page.getByRole("listitem")).toHaveCount(0);
+});
+
+test("HU-19 un cálculo solo se puede guardar desde la sesión que lo realizó", async ({
+  page,
+  playwright,
+}, info) => {
+  await register(page, info);
+  await endpoints(page);
+  const finished = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/api/plan") &&
+      response.request().method() === "POST",
+  );
+  await plan(page);
+  const { planId } = await (await finished).json();
+  const secondSession = await playwright.request.newContext({
+    baseURL: page.url(),
+    extraHTTPHeaders: {
+      "X-Via-Client": "web",
+      "X-Via-Test-Scope": info.testId + info.project.name,
+    },
+  });
+  try {
+    const login = await secondSession.post("/api/auth/login", {
+      data: { email: emailFor(info), password },
+    });
+    expect(login.ok()).toBe(true);
+    const rejected = await secondSession.post("/api/routes", {
+      data: { planId, index: 0, name: "Otro cálculo" },
+    });
+    expect(rejected.status()).toBe(400);
+    await save(page);
+  } finally {
+    await secondSession.dispose();
+  }
 });
 test("M09 guarda valores predeterminados y cancela una edición sin guardarla", async ({
   page,
@@ -416,6 +457,12 @@ test("los precios se muestran sin vehículos y el coche puede calcularse y guard
   await save(page);
   await page.getByRole("link", { name: "Rutas", exact: true }).click();
   await expect(page.getByRole("listitem")).toContainText("Coste no disponible");
+  await page.getByRole("button", { name: "Ver detalle", exact: true }).click();
+  await expect(
+    page.getByText("Criterio aplicado: Más corta (solicitado: Más económica)", {
+      exact: true,
+    }),
+  ).toBeVisible();
   const state = await page.request.get("/api/state").then((r) => r.json());
   expect(state.vehicles).toHaveLength(0);
   expect(state.routes[0].cost).toBeNull();

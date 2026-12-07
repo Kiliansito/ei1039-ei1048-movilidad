@@ -1,11 +1,9 @@
 import { useSyncExternalStore } from "react";
 import type {
   State,
-  Route,
+  RoutePlan,
   Preferences,
   Collection,
-  Prices,
-  Preference,
 } from "../src/domain/types";
 export async function api<T = any>(
   path: string,
@@ -32,12 +30,7 @@ type Snapshot = {
   busy: boolean;
   error: string;
   notice: string;
-  plan: {
-    routes: Route[];
-    planId: string;
-    price: Prices;
-    preference: Preference;
-  } | null;
+  plan: RoutePlan | null;
 };
 // Modelo observable. La vista no conoce SQLite ni los proveedores externos.
 class ViewModel {
@@ -126,8 +119,8 @@ class ViewModel {
     await this.refresh();
     this.set({ notice: "Elemento eliminado.", plan: null });
   }
-  async favorite(kind: Collection, id: string) {
-    await api(`/${kind}/${id}/favorite`, "PATCH", {});
+  async favorite(kind: Collection, id: string, favorite: boolean) {
+    await api(`/${kind}/${id}/favorite`, "PATCH", { favorite });
     await this.refresh();
     this.set({ notice: "Favorito actualizado." });
   }
@@ -138,7 +131,7 @@ class ViewModel {
   }
   async plan(data: any) {
     this.set({ plan: null });
-    const plan = await api("/plan", "POST", data);
+    const plan = await api<RoutePlan>("/plan", "POST", data);
     await this.refresh();
     this.set({ plan });
   }

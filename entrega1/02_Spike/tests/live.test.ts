@@ -148,7 +148,7 @@ test(
   async (t) => {
     const result = await prices();
     const raw = pricesHttp.responses.get(
-      "sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+      "energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/",
     );
     assert.ok(
       raw?.ListaEESSPrecio?.length > 0,

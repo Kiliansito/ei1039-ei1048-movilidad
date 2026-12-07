@@ -91,7 +91,9 @@ function Favorite({
       className="secondary"
       aria-pressed={!!item.favorite}
       aria-label={`${item.favorite ? "Quitar de" : "Marcar como"} favoritos ${item.name}`}
-      onClick={() => void vm.run(() => vm.favorite(kind, item.id))}
+      onClick={() =>
+        void vm.run(() => vm.favorite(kind, item.id, !item.favorite))
+      }
     >
       {item.favorite ? "Desmarcar favorito" : "Marcar favorito"}
     </button>
@@ -1047,8 +1049,9 @@ function Result() {
     [selected, setSelected] = useState(0),
     [name, setName] = useState(""),
     [saved, setSaved] = useState<number[]>([]);
-  const route = app.plan?.routes[selected];
-  if (!route)
+  const plan = app.plan;
+  const route = plan?.routes[selected];
+  if (!plan || !route)
     return (
       <div className="record">
         <h2>No hay un trayecto calculado</h2>
@@ -1064,16 +1067,17 @@ function Result() {
         {route.from?.name} a {route.to?.name}
       </h2>
       <MapView route={route} />
-      {app.plan!.routes.length > 1 && (
+      {plan.routes.length > 1 && (
         <div className="actions alternatives" aria-label="Alternativas de ruta">
-          {app.plan!.routes.map((r, i) => (
+          {plan.routes.map((r, i) => (
             <button
               key={i}
               className="secondary"
               aria-pressed={selected === i}
               onClick={() => setSelected(i)}
             >
-              Opción {i + 1} · {number(r.distance / 1000)} km
+              Opción {i + 1} · {number(r.distance / 1000)} km ·{" "}
+              {number(r.duration / 60, 0)} min
             </button>
           ))}
         </div>
@@ -1086,6 +1090,7 @@ function Result() {
               : "Coche sin vehículo seleccionado"
             : modes[route.mode]}
         </h2>
+        <p>Criterio aplicado: {criteria[plan.effectivePreference]}</p>
         <RouteSummary route={route} />
         {route.vehicle?.reference && (
           <p>
@@ -1119,19 +1124,17 @@ function Result() {
               : "Selecciona un vehículo para estimar el coste con su consumo."}
           </p>
         )}
-        {route.mode === "car" &&
-          route.cost === null &&
-          app.plan?.preference === "cheapest" && (
-            <p>
-              No se puede comparar el coste sin un vehículo y un precio
-              disponible. Las alternativas se ordenan por distancia.
-            </p>
-          )}
+        {plan.effectivePreference !== plan.preference && (
+          <p>
+            No se puede comparar el coste sin un vehículo y un precio
+            disponible. Las alternativas se ordenan por distancia.
+          </p>
+        )}
       </section>
-      {route.mode === "car" && app.plan?.price && (
+      {route.mode === "car" && (
         <section aria-label="Precios utilizados en la consulta">
           <h2>Precios consultados</h2>
-          <PriceDetails prices={app.plan.price} />
+          <PriceDetails prices={plan.price} />
         </section>
       )}
       <form
@@ -1218,14 +1221,32 @@ function SavedRoutes({ state }: { state: State }) {
           <MapView route={route} />
           <div className="record">
             <h3>Cálculo histórico</h3>
+            <RouteSummary route={route} />
+            {route.criterion && (
+              <p>
+                Criterio aplicado: {criteria[route.criterion.applied]}
+                {route.criterion.requested !== route.criterion.applied &&
+                  ` (solicitado: ${criteria[route.criterion.requested]})`}
+              </p>
+            )}
             <p>
               Se muestran el trazado y las medidas que guardaste. Consultar esta
               ruta no vuelve a calcularla.
             </p>
-            {route.mode === "car" && (
-              <small>
+            {route.calculatedAt && (
+              <p>
+                Fecha del cálculo:{" "}
+                <time dateTime={route.calculatedAt}>
+                  {new Date(route.calculatedAt).toLocaleString("es-ES")}
+                </time>
+              </p>
+            )}
+            {route.mode === "car" && route.price != null && (
+              <p>
+                Precio aplicado al guardar: {number(route.price, 4)}{" "}
+                {route.vehicle?.type === "electric" ? "€/kWh" : "€/l"}.{" "}
                 {route.priceSource} {route.priceDate}
-              </small>
+              </p>
             )}
           </div>
         </section>

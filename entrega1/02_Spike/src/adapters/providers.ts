@@ -209,7 +209,7 @@ export class PublicPrices implements PricePort {
     });
     const [fuel, power] = await Promise.allSettled([
       this.http.json(
-        "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+        "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/",
       ),
       this.http.json(
         `https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real?start_date=${date}T00:00&end_date=${date}T23:59&time_trunc=hour`,
@@ -219,22 +219,27 @@ export class PublicPrices implements PricePort {
     const e = power.status === "fulfilled" ? power.value : null;
     const mean = (xs: number[]) =>
       xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+    const stations = Array.isArray(f?.ListaEESSPrecio) ? f.ListaEESSPrecio : [];
     const fuelMean = (key: string) =>
       mean(
-        (f?.ListaEESSPrecio ?? [])
-          .map((s: any) => Number(String(s[key] ?? "").replace(",", ".")))
+        stations
+          .map((s: any) => Number(String(s?.[key] ?? "").replace(",", ".")))
           .filter((n: number) => Number.isFinite(n) && n > 0),
       );
+    const seriesList = Array.isArray(e?.included) ? e.included : [];
     const series =
-      e?.included?.find((s: any) =>
-        String(s.type).toLowerCase().includes("tiempo real"),
+      seriesList.find((s: any) =>
+        String(s?.type).toLowerCase().includes("tiempo real"),
       ) ??
-      e?.included?.find((s: any) =>
-        String(s.type).toLowerCase().includes("spot"),
+      seriesList.find((s: any) =>
+        String(s?.type).toLowerCase().includes("spot"),
       );
-    const values: { value: number; datetime?: string }[] = (
-      series?.attributes?.values ?? []
-    ).filter((v: any) => Number.isFinite(v?.value));
+    const readings = Array.isArray(series?.attributes?.values)
+      ? series.attributes.values
+      : [];
+    const values: { value: number; datetime?: string }[] = readings.filter(
+      (v: any) => Number.isFinite(v?.value),
+    );
     const electricity = mean(values.map((v) => v.value));
     const petrol = fuelMean("Precio Gasolina 95 E5");
     const diesel = fuelMean("Precio Gasoleo A");

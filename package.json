@@ -3,6 +3,9 @@
   "private": true,
   "scripts": {
     "spike": "npm --prefix entrega1/02_Spike run spike",
-    "spike:apis": "npm --prefix entrega1/02_Spike run spike:apis"
+    "spike:apis": "npm --prefix entrega1/02_Spike run spike:apis",
+    "start": "npm --prefix entrega1/02_Spike run dev",
+    "build": "npm --prefix entrega1/02_Spike run build",
+    "test": "npm --prefix entrega1/02_Spike run test:local && npm --prefix entrega1/02_Spike run test:integration && npm --prefix entrega1/02_Spike run test:acceptance:local"
   }
 }

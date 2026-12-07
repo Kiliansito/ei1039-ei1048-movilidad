@@ -414,9 +414,48 @@ test("Sin proveedor de precios no se inventan importes ni se bloquea una ruta si
     });
     assert.equal(result.routes[0].distance, 8000);
     assert.ok(result.routes.every((r) => r.cost === null));
+    assert.equal(result.preference, "cheapest");
+    assert.equal(result.effectivePreference, "shortest");
   } finally {
     repo.close();
   }
+});
+
+test("PI-18-I rechaza un criterio nulo antes de consultar el proveedor", async (t) => {
+  const { app, user, repo } = fixture();
+  t.after(() => repo.close());
+  const routes = t.mock.method(app.routing!, "routes");
+  const before = app.state(user.id).preferences;
+  const input = {
+    from: { name: "Centro", lat: 39, lon: 0 },
+    to: { name: "UJI", lat: 39.1, lon: 0.1 },
+    preference: null,
+  };
+  await assert.rejects(() => app.plan(user.id, input), /criterio no válido/);
+  assert.equal(routes.mock.callCount(), 0);
+  assert.deepEqual(app.state(user.id).preferences, before);
+});
+
+test("PI-19-V conserva el cálculo original si cambia el resultado devuelto", async (t) => {
+  const { app, user, repo } = fixture();
+  t.after(() => repo.close());
+  const plan = await app.plan(user.id, {
+    from: { name: "Centro", lat: 39, lon: 0 },
+    to: { name: "UJI", lat: 39.1, lon: 0.1 },
+  });
+  const [route] = plan.routes;
+  const original = structuredClone(route);
+
+  route.geometry[0][0] = 123;
+  route.duration = 0;
+  const saved = app.saveRoute(user.id, {
+    planId: plan.planId,
+    index: 0,
+    name: "Camino a clase",
+  });
+
+  assert.deepEqual(saved.geometry, original.geometry);
+  assert.equal(saved.duration, original.duration);
 });
 
 test("Se puede omitir un vehículo predeterminado y se utiliza el precio de cada tipo de energía", async () => {

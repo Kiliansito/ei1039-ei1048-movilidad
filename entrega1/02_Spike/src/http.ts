@@ -86,11 +86,12 @@ export function createApi(app: MobilityService, configured: boolean) {
         cookie(res, session.token);
         return reply(res, 200, { user: session.user });
       }
-      const current = app.session(token(req));
+      const sessionToken = token(req);
+      const current = app.session(sessionToken);
       if (!current) throw new AppError("Inicia sesión para continuar.", 401);
       const id = current.id;
       if (path === "/api/auth/logout" && method === "POST") {
-        app.logout(token(req));
+        app.logout(sessionToken);
         cookie(res, "", 0);
         return reply(res, 200, { ok: true });
       }
@@ -101,7 +102,7 @@ export function createApi(app: MobilityService, configured: boolean) {
         return reply(res, 200, { ok: true });
       }
       if (path === "/api/state" && method === "GET")
-        return reply(res, 200, app.stateForSession(token(req)));
+        return reply(res, 200, app.stateForSession(sessionToken));
       if (path === "/api/prices" && method === "GET") {
         rate("prices:" + id, 30);
         return reply(res, 200, await app.energyPrices(id));
@@ -134,18 +135,28 @@ export function createApi(app: MobilityService, configured: boolean) {
       if (path === "/api/plan" && method === "POST") {
         rate("plan:" + id, 10);
         const input = await body(req);
-        return reply(res, 200, await app.plan(id, input));
+        return reply(res, 200, await app.plan(id, input, sessionToken));
       }
       if (path === "/api/routes" && method === "POST") {
-        return reply(res, 201, app.saveRoute(id, await body(req)));
+        return reply(
+          res,
+          201,
+          app.saveRoute(id, await body(req), sessionToken),
+        );
       }
       const match = path.match(
         /^\/api\/(places|vehicles|routes)\/([^/]+)(\/favorite)?$/,
       );
       if (match) {
         const [, kind, itemId, favorite] = match;
-        if (favorite && method === "PATCH")
-          return reply(res, 200, app.favorite(id, kind as Collection, itemId));
+        if (favorite && method === "PATCH") {
+          const input = await body(req);
+          return reply(
+            res,
+            200,
+            app.favorite(id, kind as Collection, itemId, input.favorite),
+          );
+        }
         if (!favorite && method === "DELETE") {
           app.remove(id, kind as Collection, itemId);
           return reply(res, 200, { ok: true });

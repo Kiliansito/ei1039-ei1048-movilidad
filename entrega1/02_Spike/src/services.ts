@@ -15,6 +15,7 @@ import {
   type Collection,
   type Preferences,
   type Route,
+  type RoutePlan,
   type Vehicle,
   type Mode,
   type Preference,
@@ -44,7 +45,13 @@ const verify = (password: string, hash: string) => {
 export class MobilityService {
   private plans = new Map<
     string,
-    { userId: string; routes: Route[]; expires: number }
+    {
+      userId: string;
+      sessionHash?: string;
+      routes: Route[];
+      criterion: NonNullable<Route["criterion"]>;
+      expires: number;
+    }
   >();
   repo: RepositoryPort;
   routing?: RoutingPort;
@@ -209,14 +216,13 @@ export class MobilityService {
   remove(id: string, kind: Collection, itemId: string) {
     this.owned(id, kind, itemId);
     this.repo.remove(id, kind, itemId);
+    if (kind === "routes") return;
     const stored = this.prefs(id);
     const last = stored.lastJourney;
     if (last) {
       for (const field of (kind === "places"
         ? ["fromId", "toId"]
-        : kind === "vehicles"
-          ? ["vehicleId"]
-          : []) as ("fromId" | "toId" | "vehicleId")[]) {
+        : ["vehicleId"]) as ("fromId" | "toId" | "vehicleId")[]) {
         if (last[field] === itemId) last[field] = "";
       }
       this.repo.setPreferences(id, { ...stored, lastJourney: last });
@@ -224,9 +230,11 @@ export class MobilityService {
     if (kind === "vehicles" && this.prefs(id).vehicleId === itemId)
       this.preferences(id, { vehicleId: null });
   }
-  favorite(id: string, kind: Collection, itemId: string) {
+  favorite(id: string, kind: Collection, itemId: string, favorite?: boolean) {
     const item = this.owned(id, kind, itemId);
-    item.favorite = !item.favorite;
+    if (favorite !== undefined && typeof favorite !== "boolean")
+      throw new AppError("El estado de favorito debe ser un valor booleano.");
+    item.favorite = favorite ?? !item.favorite;
     this.repo.put(id, kind, item);
     return item;
   }
@@ -328,11 +336,16 @@ export class MobilityService {
       (await this.prices?.current().catch(() => unavailable)) ?? unavailable
     );
   }
-  async plan(id: string, input: any) {
+  async plan(
+    id: string,
+    input: any,
+    sessionToken?: string,
+  ): Promise<RoutePlan> {
     this.user(id);
     const p = this.prefs(id);
     const mode: Mode = input.mode ?? p.mode,
-      preference: Preference = input.preference ?? p.preference;
+      preference: Preference =
+        input.preference === undefined ? p.preference : input.preference;
     if (
       !["car", "bike", "foot"].includes(mode) ||
       !["fastest", "shortest", "cheapest"].includes(preference)
@@ -419,12 +432,15 @@ export class MobilityService {
         calculatedAt: new Date().toISOString(),
       };
     });
-    const score = (r: Route) =>
-      preference === "fastest"
-        ? r.duration
-        : preference === "shortest"
-          ? r.distance
-          : (r.cost ?? Infinity);
+    const effectivePreference =
+      preference === "cheapest" && routes.every((route) => route.cost === null)
+        ? "shortest"
+        : preference;
+    const score = {
+      fastest: (r: Route) => r.duration,
+      shortest: (r: Route) => r.distance,
+      cheapest: (r: Route) => r.cost ?? Infinity,
+    }[effectivePreference];
     routes.sort((a, b) => score(a) - score(b) || a.distance - b.distance);
     this.preferences(id, {
       lastJourney: {
@@ -449,29 +465,34 @@ export class MobilityService {
     const planId = randomUUID();
     this.plans.set(planId, {
       userId: id,
-      routes,
+      sessionHash: sessionToken ? digest(sessionToken) : undefined,
+      routes: structuredClone(routes),
+      criterion: { requested: preference, applied: effectivePreference },
       expires: Date.now() + 3600000,
     });
-    return { routes, preference, price, planId };
+    return { routes, preference, effectivePreference, price, planId };
   }
-  saveRoute(id: string, request: any) {
+  saveRoute(id: string, request: any, sessionToken?: string) {
     this.user(id);
     const plan = this.plans.get(request.planId);
     if (
       !plan ||
       plan.userId !== id ||
+      plan.sessionHash !== (sessionToken ? digest(sessionToken) : undefined) ||
       plan.expires < Date.now() ||
       !Number.isInteger(request.index) ||
       !plan.routes[request.index]
     )
       throw new AppError("Vuelve a calcular la ruta antes de guardarla.");
-    const input = { ...plan.routes[request.index], name: request.name };
+    const input = structuredClone(plan.routes[request.index]);
     const r = {
       ...input,
       id: randomUUID(),
+      criterion: { ...plan.criterion },
       name: text(
-        input.name ??
-          `${input.from?.name ?? "Origen"} → ${input.to?.name ?? "Destino"}`,
+        request.name === undefined
+          ? `${input.from?.name ?? "Origen"} → ${input.to?.name ?? "Destino"}`
+          : request.name,
       ),
       favorite: false,
     };
