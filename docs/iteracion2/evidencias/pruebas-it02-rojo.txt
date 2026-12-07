@@ -1,0 +1,1108 @@
+Iteración 2 - fase roja de ATDD
+Fecha UTC: 2026-11-26T14:27:39.273525+00:00
+Node: v24.13.1
+Rama local: codex/iteracion-2-atdd
+Commit base: 195ddc19b4143a49bb7c1f4b95bc027e81cedbdd
+Estado: archivos de IT2 nuevos o modificados en el árbol de trabajo, sin commit de IT2.
+Comando: node --experimental-transform-types --env-file-if-exists=entrega1/02_Spike/.env --test-reporter=spec --test tests/it02/*.aceptacion.test.ts
+Nota: el patrón se expande a los seis archivos en PowerShell, como explica el README.
+Código de salida: 1
+Resultado IT2: 43 pruebas, 0 aprobadas, 43 fallidas.
+Verificación de fallos: los 43 diagnósticos contienen el error de falta de implementación del SUT.
+Regresión IT1 + IT2: 69 pruebas, 0 aprobadas, 69 fallidas, código 1; los 69 diagnósticos contienen errores de falta de implementación.
+
+SHA-256 de los archivos de código y pruebas:
+a6086fcbaef98cd4aaa7b6c0be3c3880dd3f34cc076cd4828b59dd64f9b7ea56  src/ClienteCuentas.ts
+b1ae21b8297edbedac22351f698b0c7fffb6e6aab60ffcc3f7dcc327ea50e3d3  src/ClienteLugares.ts
+78a4933bb98248c6659c4e0d18052d975b54b98dd6fa26d55e043b71395aed99  src/ClienteVehiculos.ts
+8edef3ac2108c46f6e3beab9d3367b99b0856dd1a313d055151c3e5547c72146  src/ServicioCuentas.ts
+0c6778e8e7f2e8e6fcfc8015a6181527dfc2815e8635baee05fdfbd42f32bace  src/ServicioLugares.ts
+981e731fcc7f7be534f4e25430c8fc2b0805cc76e2bac01efe7b01f6c805ac1f  src/ServicioPreferencias.ts
+d2e5cefa2d6a903ee0bfb45164693d053c007e7bf43183566687bd6b7ae7c802  src/ServicioRutas.ts
+36582b2af9fc3e236382424fa99218f5126843dad320e6f7c40e3ff7dc200a20  src/ServicioVehiculos.ts
+141192878d45a782926fc206b1c59907ed9013b4a74496641547cd5f35d4efad  tests/datos-lugares.ts
+6c33b33ad120e5ae3568066e2670476ce1030151482b26b89f18898708e19694  tests/it02/consultar-vehiculos.aceptacion.test.ts
+cec77cdc14a0fc7eb246e68177f063bec948e0abecf0252ef612978aa5319263  tests/it02/datos-iteracion2.ts
+99ed25ffcb1cf82b4a814581ad4f0a8b99f8e01d80c058833efed9edb4f300ca  tests/it02/eliminar-lugar.aceptacion.test.ts
+e9c36036cc91403fbc743fd42f5be98d6139e3d5bdf11c503ec549a004f38492  tests/it02/eliminar-vehiculo.aceptacion.test.ts
+e85e326e286b7001314c9ea63966489ea5079fefdb7db900fcb7133302edcd09  tests/it02/guardar-desde-mapa.aceptacion.test.ts
+16a21e763cd11cdd8ce9567a3685fd2715a3cf1a7ab26e94dd0243a7ac8d1893  tests/it02/registrar-vehiculo.aceptacion.test.ts
+9d04d5b6cb7f1d4c43db5d7faec8ad7e80ce9d1f2e2f47756a567209029d3c2d  tests/it02/transporte-predeterminado.aceptacion.test.ts
+5c5e9d780acc4bd0ebd4c800cdfd471e80da7fe9bff92ed819e3bcb61171a98f  tests/servidor-no-disponible.ts
+
+Salida completa de IT2:
+
+entrega1/02_Spike/.env not found. Continuing without it.
+(node:42688) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42688) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Ismael/Documents/Codex/Via-Aula-2026-11-11/ei1039-ei1048-movilidad/tests/it02/consultar-vehiculos.aceptacion.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\package.json.
+(node:42688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✖ consultarVehiculos_sesionDeAna_devuelveSoloSusVehiculosConTipoYConsumo (3.861ms)
+✖ consultarVehiculos_sesionCaducada_deniegaAcceso (3.2741ms)
+✖ consultarVehiculos_sinVehiculosPropios_devuelveListaVacia (1.7544ms)
+✖ consultarVehiculos_servidorNoDisponible_informaDelFalloDeConexion (24.249ms)
+✖ consultarVehiculos_nombresIguales_ordenaFavoritosSinConfundirIdentificadores (1.5344ms)
+entrega1/02_Spike/.env not found. Continuing without it.
+(node:41236) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41236) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Ismael/Documents/Codex/Via-Aula-2026-11-11/ei1039-ei1048-movilidad/tests/it02/eliminar-lugar.aceptacion.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\package.json.
+(node:41236) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✖ eliminarLugar_centroPropio_eliminaSoloEseLugarYLimpiaSeleccion (5.7877ms)
+✖ eliminarLugar_ujiPropio_eliminaSoloEseLugarYLimpiaSeleccion (1.6452ms)
+✖ eliminarLugar_lugarAjeno_rechazaSinCambios (3.0269ms)
+✖ eliminarLugar_lugarInexistente_rechazaSinCambios (1.941ms)
+✖ eliminarLugar_sesionInvalida_rechazaSinCambios (1.8119ms)
+✖ eliminarLugar_cancelacion_conservaLugaresSeleccionEHistorial (1.9306ms)
+entrega1/02_Spike/.env not found. Continuing without it.
+(node:22492) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22492) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Ismael/Documents/Codex/Via-Aula-2026-11-11/ei1039-ei1048-movilidad/tests/it02/eliminar-vehiculo.aceptacion.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\package.json.
+(node:22492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✖ eliminarVehiculo_predeterminado_limpiaReferenciaYConservaHistorial (4.8196ms)
+✖ eliminarVehiculo_vehiculoAjeno_rechazaSinCambios (2.6596ms)
+✖ eliminarVehiculo_sesionInvalida_rechazaSinCambios (1.4657ms)
+✖ eliminarVehiculo_vehiculoInexistente_rechazaSinCambios (1.5568ms)
+✖ eliminarVehiculo_cancelacion_conservaVehiculoYPreferencias (1.7747ms)
+✖ eliminarVehiculo_noPredeterminado_conservaTransporteEHistorial (1.5953ms)
+entrega1/02_Spike/.env not found. Continuing without it.
+(node:33972) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33972) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Ismael/Documents/Codex/Via-Aula-2026-11-11/ei1039-ei1048-movilidad/tests/it02/guardar-desde-mapa.aceptacion.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\package.json.
+(node:33972) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✖ guardarDesdeMapa_puntoConfirmado_guardaCentroDeAna (4.3787ms)
+✖ guardarDesdeMapa_sinPunto_rechazaSinCrearLugar (2.7903ms)
+✖ guardarDesdeMapa_nombreVacio_rechazaSinCrearLugar (1.8121ms)
+✖ guardarDesdeMapa_sesionInvalida_rechazaSinCrearLugar (2.642ms)
+✖ guardarDesdeMapa_latitudFueraDeRango_rechazaSinCrearLugar (1.9919ms)
+✖ guardarDesdeMapa_cancelacion_noCreaLugar (1.0757ms)
+✖ guardarDesdeMapa_posicionFinal_guardaCoordenadasDeUji (0.749ms)
+entrega1/02_Spike/.env not found. Continuing without it.
+(node:36712) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36712) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Ismael/Documents/Codex/Via-Aula-2026-11-11/ei1039-ei1048-movilidad/tests/it02/registrar-vehiculo.aceptacion.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\package.json.
+(node:36712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✖ registrarVehiculo_gasolina_guardaVehiculoPropioConUnidad (3.7569ms)
+✖ registrarVehiculo_diesel_guardaVehiculoPropioConUnidad (0.9888ms)
+✖ registrarVehiculo_electrico_guardaVehiculoPropioConUnidad (0.8558ms)
+✖ registrarVehiculo_consumoNegativo_rechazaSinCrearVehiculo (2.4707ms)
+✖ registrarVehiculo_tipoNoAdmitido_rechazaSinCrearVehiculo (1.895ms)
+✖ registrarVehiculo_nombreVacio_rechazaSinCrearVehiculo (1.5343ms)
+✖ registrarVehiculo_sesionInvalida_rechazaSinCrearVehiculo (1.1757ms)
+✖ registrarVehiculo_consumoCero_rechazaSinCrearVehiculo (0.9845ms)
+✖ registrarVehiculo_consumoBajo_rechazaSinCrearVehiculo (1.0364ms)
+✖ registrarVehiculo_consumoAlto_rechazaSinCrearVehiculo (1.1644ms)
+✖ registrarVehiculo_unidadIncompatible_rechazaSinCrearVehiculo (0.8046ms)
+entrega1/02_Spike/.env not found. Continuing without it.
+(node:15104) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15104) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Ismael/Documents/Codex/Via-Aula-2026-11-11/ei1039-ei1048-movilidad/tests/it02/transporte-predeterminado.aceptacion.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\package.json.
+(node:15104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✖ fijarTransporte_cochePropio_aplicaPreferenciaEnNuevaPlanificacion (2.9527ms)
+✖ fijarTransporte_vehiculoAjeno_rechazaYConservaCompacto (1.9753ms)
+✖ fijarTransporte_modoNoAdmitido_rechazaYConservaCompacto (1.0664ms)
+✖ fijarTransporte_sesionInvalida_rechazaYConservaCompacto (0.9466ms)
+✖ fijarTransporte_aPieSinVehiculo_aplicaModoSinReferencia (0.9261ms)
+✖ fijarTransporte_bicicletaSinVehiculo_aplicaModoSinReferencia (0.808ms)
+✖ fijarTransporte_cocheSinVehiculo_aplicaModoSinReferencia (0.6282ms)
+✖ prepararPlanificacion_eleccionPuntual_noModificaPredeterminado (1.1378ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 0
+ℹ fail 43
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 299.6862
+
+✖ failing tests:
+
+test at tests\it02\consultar-vehiculos.aceptacion.test.ts:9:1
+✖ consultarVehiculos_sesionDeAna_devuelveSoloSusVehiculosConTipoYConsumo (3.861ms)
+  Error: Consulta de vehículos sin implementar
+      at ServicioVehiculos.consultarVehiculos (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:21:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\consultar-vehiculos.aceptacion.test.ts:17:30)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+test at tests\it02\consultar-vehiculos.aceptacion.test.ts:24:1
+✖ consultarVehiculos_sesionCaducada_deniegaAcceso (3.2741ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /sesión no válida/i. Input:
+  
+  'Error: Consulta de vehículos sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\consultar-vehiculos.aceptacion.test.ts:34:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Consulta de vehículos sin implementar
+        at ServicioVehiculos.consultarVehiculos (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:21:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\consultar-vehiculos.aceptacion.test.ts:34:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\consultar-vehiculos.aceptacion.test.ts:34:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /sesión no válida/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\consultar-vehiculos.aceptacion.test.ts:41:1
+✖ consultarVehiculos_sinVehiculosPropios_devuelveListaVacia (1.7544ms)
+  Error: Consulta de vehículos sin implementar
+      at ServicioVehiculos.consultarVehiculos (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:21:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\consultar-vehiculos.aceptacion.test.ts:50:30)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests\it02\consultar-vehiculos.aceptacion.test.ts:57:1
+✖ consultarVehiculos_servidorNoDisponible_informaDelFalloDeConexion (24.249ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no se puede conectar con el servidor/i. Input:
+  
+  'Error: Cliente de vehículos sin implementar'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\consultar-vehiculos.aceptacion.test.ts:63:3)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Cliente de vehículos sin implementar
+        at ClienteVehiculos.consultarVehiculos (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ClienteVehiculos.ts:8:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\consultar-vehiculos.aceptacion.test.ts:63:40)
+        at waitForActual (node:assert:632:21)
+        at rejects (node:assert:769:31)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\consultar-vehiculos.aceptacion.test.ts:63:9)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async Test.run (node:internal/test_runner/test:1110:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:785:7),
+    expected: /no se puede conectar con el servidor/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\it02\consultar-vehiculos.aceptacion.test.ts:70:1
+✖ consultarVehiculos_nombresIguales_ordenaFavoritosSinConfundirIdentificadores (1.5344ms)
+  Error: Consulta de vehículos sin implementar
+      at ServicioVehiculos.consultarVehiculos (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:21:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\consultar-vehiculos.aceptacion.test.ts:79:28)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests\it02\eliminar-lugar.aceptacion.test.ts:7:1
+✖ eliminarLugar_centroPropio_eliminaSoloEseLugarYLimpiaSeleccion (5.7877ms)
+  Error: Eliminación de lugar sin implementar
+      at ServicioLugares.eliminarLugar (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:11:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:17:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+test at tests\it02\eliminar-lugar.aceptacion.test.ts:31:1
+✖ eliminarLugar_ujiPropio_eliminaSoloEseLugarYLimpiaSeleccion (1.6452ms)
+  Error: Eliminación de lugar sin implementar
+      at ServicioLugares.eliminarLugar (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:11:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:41:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests\it02\eliminar-lugar.aceptacion.test.ts:55:1
+✖ eliminarLugar_lugarAjeno_rechazaSinCambios (3.0269ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /elemento no disponible/i. Input:
+  
+  'Error: Eliminación de lugar sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:64:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Eliminación de lugar sin implementar
+        at ServicioLugares.eliminarLugar (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:11:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:64:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:64:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /elemento no disponible/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\eliminar-lugar.aceptacion.test.ts:71:1
+✖ eliminarLugar_lugarInexistente_rechazaSinCambios (1.941ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /elemento no disponible/i. Input:
+  
+  'Error: Eliminación de lugar sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:80:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Eliminación de lugar sin implementar
+        at ServicioLugares.eliminarLugar (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:11:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:80:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:80:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /elemento no disponible/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\eliminar-lugar.aceptacion.test.ts:87:1
+✖ eliminarLugar_sesionInvalida_rechazaSinCambios (1.8119ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /sesión no válida/i. Input:
+  
+  'Error: Eliminación de lugar sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:96:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Eliminación de lugar sin implementar
+        at ServicioLugares.eliminarLugar (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:11:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:96:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:96:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /sesión no válida/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\eliminar-lugar.aceptacion.test.ts:103:1
+✖ eliminarLugar_cancelacion_conservaLugaresSeleccionEHistorial (1.9306ms)
+  Error: Eliminación de lugar sin implementar
+      at ServicioLugares.eliminarLugar (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:11:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-lugar.aceptacion.test.ts:112:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests\it02\eliminar-vehiculo.aceptacion.test.ts:8:1
+✖ eliminarVehiculo_predeterminado_limpiaReferenciaYConservaHistorial (4.8196ms)
+  Error: Eliminación de vehículo sin implementar
+      at ServicioVehiculos.eliminarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:26:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:18:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+test at tests\it02\eliminar-vehiculo.aceptacion.test.ts:32:1
+✖ eliminarVehiculo_vehiculoAjeno_rechazaSinCambios (2.6596ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /elemento no disponible/i. Input:
+  
+  'Error: Eliminación de vehículo sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:41:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Eliminación de vehículo sin implementar
+        at ServicioVehiculos.eliminarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:26:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:41:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:41:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /elemento no disponible/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\eliminar-vehiculo.aceptacion.test.ts:48:1
+✖ eliminarVehiculo_sesionInvalida_rechazaSinCambios (1.4657ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /sesión no válida/i. Input:
+  
+  'Error: Eliminación de vehículo sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:57:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Eliminación de vehículo sin implementar
+        at ServicioVehiculos.eliminarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:26:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:57:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:57:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /sesión no válida/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\eliminar-vehiculo.aceptacion.test.ts:64:1
+✖ eliminarVehiculo_vehiculoInexistente_rechazaSinCambios (1.5568ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /elemento no disponible/i. Input:
+  
+  'Error: Eliminación de vehículo sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:73:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Eliminación de vehículo sin implementar
+        at ServicioVehiculos.eliminarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:26:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:73:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:73:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /elemento no disponible/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\eliminar-vehiculo.aceptacion.test.ts:80:1
+✖ eliminarVehiculo_cancelacion_conservaVehiculoYPreferencias (1.7747ms)
+  Error: Eliminación de vehículo sin implementar
+      at ServicioVehiculos.eliminarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:26:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:89:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests\it02\eliminar-vehiculo.aceptacion.test.ts:96:1
+✖ eliminarVehiculo_noPredeterminado_conservaTransporteEHistorial (1.5953ms)
+  Error: Eliminación de vehículo sin implementar
+      at ServicioVehiculos.eliminarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:26:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\eliminar-vehiculo.aceptacion.test.ts:106:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests\it02\guardar-desde-mapa.aceptacion.test.ts:7:1
+✖ guardarDesdeMapa_puntoConfirmado_guardaCentroDeAna (4.3787ms)
+  Error: Alta desde mapa sin implementar
+      at ServicioLugares.guardarDesdeMapa (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:19:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:13:26)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+test at tests\it02\guardar-desde-mapa.aceptacion.test.ts:23:1
+✖ guardarDesdeMapa_sinPunto_rechazaSinCrearLugar (2.7903ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /coordenadas|punto/i. Input:
+  
+  'Error: Alta desde mapa sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:30:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta desde mapa sin implementar
+        at ServicioLugares.guardarDesdeMapa (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:19:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:30:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:30:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /coordenadas|punto/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\guardar-desde-mapa.aceptacion.test.ts:37:1
+✖ guardarDesdeMapa_nombreVacio_rechazaSinCrearLugar (1.8121ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /nombre/i. Input:
+  
+  'Error: Alta desde mapa sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:44:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta desde mapa sin implementar
+        at ServicioLugares.guardarDesdeMapa (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:19:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:44:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:44:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /nombre/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\guardar-desde-mapa.aceptacion.test.ts:51:1
+✖ guardarDesdeMapa_sesionInvalida_rechazaSinCrearLugar (2.642ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /sesión no válida/i. Input:
+  
+  'Error: Alta desde mapa sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:58:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta desde mapa sin implementar
+        at ServicioLugares.guardarDesdeMapa (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:19:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:58:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:58:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /sesión no válida/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\guardar-desde-mapa.aceptacion.test.ts:65:1
+✖ guardarDesdeMapa_latitudFueraDeRango_rechazaSinCrearLugar (1.9919ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /latitud/i. Input:
+  
+  'Error: Alta desde mapa sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:72:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta desde mapa sin implementar
+        at ServicioLugares.guardarDesdeMapa (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:19:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:72:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:72:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /latitud/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\guardar-desde-mapa.aceptacion.test.ts:79:1
+✖ guardarDesdeMapa_cancelacion_noCreaLugar (1.0757ms)
+  Error: Alta desde mapa sin implementar
+      at ServicioLugares.guardarDesdeMapa (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:19:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:86:30)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests\it02\guardar-desde-mapa.aceptacion.test.ts:94:1
+✖ guardarDesdeMapa_posicionFinal_guardaCoordenadasDeUji (0.749ms)
+  Error: Alta desde mapa sin implementar
+      at ServicioLugares.guardarDesdeMapa (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioLugares.ts:19:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\guardar-desde-mapa.aceptacion.test.ts:100:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests\it02\registrar-vehiculo.aceptacion.test.ts:7:1
+✖ registrarVehiculo_gasolina_guardaVehiculoPropioConUnidad (3.7569ms)
+  Error: Alta de vehículo sin implementar
+      at ServicioVehiculos.registrarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:16:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:14:29)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+test at tests\it02\registrar-vehiculo.aceptacion.test.ts:23:1
+✖ registrarVehiculo_diesel_guardaVehiculoPropioConUnidad (0.9888ms)
+  Error: Alta de vehículo sin implementar
+      at ServicioVehiculos.registrarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:16:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:30:29)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests\it02\registrar-vehiculo.aceptacion.test.ts:39:1
+✖ registrarVehiculo_electrico_guardaVehiculoPropioConUnidad (0.8558ms)
+  Error: Alta de vehículo sin implementar
+      at ServicioVehiculos.registrarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:16:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:46:29)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests\it02\registrar-vehiculo.aceptacion.test.ts:55:1
+✖ registrarVehiculo_consumoNegativo_rechazaSinCrearVehiculo (2.4707ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /consumo/i. Input:
+  
+  'Error: Alta de vehículo sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:62:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta de vehículo sin implementar
+        at ServicioVehiculos.registrarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:16:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:62:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:62:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /consumo/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\registrar-vehiculo.aceptacion.test.ts:69:1
+✖ registrarVehiculo_tipoNoAdmitido_rechazaSinCrearVehiculo (1.895ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /tipo/i. Input:
+  
+  'Error: Alta de vehículo sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:76:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta de vehículo sin implementar
+        at ServicioVehiculos.registrarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:16:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:76:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:76:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /tipo/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\registrar-vehiculo.aceptacion.test.ts:83:1
+✖ registrarVehiculo_nombreVacio_rechazaSinCrearVehiculo (1.5343ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /nombre/i. Input:
+  
+  'Error: Alta de vehículo sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:90:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta de vehículo sin implementar
+        at ServicioVehiculos.registrarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:16:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:90:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:90:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /nombre/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\registrar-vehiculo.aceptacion.test.ts:97:1
+✖ registrarVehiculo_sesionInvalida_rechazaSinCrearVehiculo (1.1757ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /sesión no válida/i. Input:
+  
+  'Error: Alta de vehículo sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:104:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta de vehículo sin implementar
+        at ServicioVehiculos.registrarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:16:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:104:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:104:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /sesión no válida/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\registrar-vehiculo.aceptacion.test.ts:111:1
+✖ registrarVehiculo_consumoCero_rechazaSinCrearVehiculo (0.9845ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /consumo/i. Input:
+  
+  'Error: Alta de vehículo sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:118:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta de vehículo sin implementar
+        at ServicioVehiculos.registrarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:16:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:118:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:118:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /consumo/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\registrar-vehiculo.aceptacion.test.ts:125:1
+✖ registrarVehiculo_consumoBajo_rechazaSinCrearVehiculo (1.0364ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /consumo/i. Input:
+  
+  'Error: Alta de vehículo sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:132:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta de vehículo sin implementar
+        at ServicioVehiculos.registrarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:16:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:132:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:132:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /consumo/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\registrar-vehiculo.aceptacion.test.ts:139:1
+✖ registrarVehiculo_consumoAlto_rechazaSinCrearVehiculo (1.1644ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /consumo/i. Input:
+  
+  'Error: Alta de vehículo sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:146:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta de vehículo sin implementar
+        at ServicioVehiculos.registrarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:16:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:146:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:146:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /consumo/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\registrar-vehiculo.aceptacion.test.ts:153:1
+✖ registrarVehiculo_unidadIncompatible_rechazaSinCrearVehiculo (0.8046ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /unidad/i. Input:
+  
+  'Error: Alta de vehículo sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:160:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Alta de vehículo sin implementar
+        at ServicioVehiculos.registrarVehiculo (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioVehiculos.ts:16:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:160:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\registrar-vehiculo.aceptacion.test.ts:160:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /unidad/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\transporte-predeterminado.aceptacion.test.ts:7:1
+✖ fijarTransporte_cochePropio_aplicaPreferenciaEnNuevaPlanificacion (2.9527ms)
+  Error: Transporte predeterminado sin implementar
+      at ServicioPreferencias.fijarTransporte (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioPreferencias.ts:13:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:16:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+test at tests\it02\transporte-predeterminado.aceptacion.test.ts:25:1
+✖ fijarTransporte_vehiculoAjeno_rechazaYConservaCompacto (1.9753ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /elemento no disponible/i. Input:
+  
+  'Error: Transporte predeterminado sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:33:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Transporte predeterminado sin implementar
+        at ServicioPreferencias.fijarTransporte (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioPreferencias.ts:13:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:33:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:33:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /elemento no disponible/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\transporte-predeterminado.aceptacion.test.ts:40:1
+✖ fijarTransporte_modoNoAdmitido_rechazaYConservaCompacto (1.0664ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /modo/i. Input:
+  
+  'Error: Transporte predeterminado sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:48:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Transporte predeterminado sin implementar
+        at ServicioPreferencias.fijarTransporte (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioPreferencias.ts:13:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:48:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:48:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /modo/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\transporte-predeterminado.aceptacion.test.ts:55:1
+✖ fijarTransporte_sesionInvalida_rechazaYConservaCompacto (0.9466ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /sesión no válida/i. Input:
+  
+  'Error: Transporte predeterminado sin implementar'
+  
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:63:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Transporte predeterminado sin implementar
+        at ServicioPreferencias.fijarTransporte (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioPreferencias.ts:13:11)
+        at <anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:63:33)
+        at getActual (node:assert:611:5)
+        at throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:63:3)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1103:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+        at Test.postRun (node:internal/test_runner/test:1232:19)
+        at Test.run (node:internal/test_runner/test:1160:12),
+    expected: /sesión no válida/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\it02\transporte-predeterminado.aceptacion.test.ts:70:1
+✖ fijarTransporte_aPieSinVehiculo_aplicaModoSinReferencia (0.9261ms)
+  Error: Transporte predeterminado sin implementar
+      at ServicioPreferencias.fijarTransporte (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioPreferencias.ts:13:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:77:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests\it02\transporte-predeterminado.aceptacion.test.ts:84:1
+✖ fijarTransporte_bicicletaSinVehiculo_aplicaModoSinReferencia (0.808ms)
+  Error: Transporte predeterminado sin implementar
+      at ServicioPreferencias.fijarTransporte (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioPreferencias.ts:13:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:91:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests\it02\transporte-predeterminado.aceptacion.test.ts:98:1
+✖ fijarTransporte_cocheSinVehiculo_aplicaModoSinReferencia (0.6282ms)
+  Error: Transporte predeterminado sin implementar
+      at ServicioPreferencias.fijarTransporte (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioPreferencias.ts:13:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:105:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests\it02\transporte-predeterminado.aceptacion.test.ts:112:1
+✖ prepararPlanificacion_eleccionPuntual_noModificaPredeterminado (1.1378ms)
+  Error: Preparación de planificación sin implementar
+      at ServicioPreferencias.prepararPlanificacion (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\src\ServicioPreferencias.ts:18:11)
+      at TestContext.<anonymous> (C:\Users\Ismael\Documents\Codex\Via-Aula-2026-11-11\ei1039-ei1048-movilidad\tests\it02\transporte-predeterminado.aceptacion.test.ts:120:28)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+entrega1/02_Spike/.env not found. Continuing without it.
