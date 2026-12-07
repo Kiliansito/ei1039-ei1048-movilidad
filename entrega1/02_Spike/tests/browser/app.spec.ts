@@ -300,6 +300,7 @@ test("M08 recupera la copia histórica y permite buscar y cancelar su eliminaci�
   await expect(
     page.getByText("Cálculo histórico", { exact: true }),
   ).toBeVisible();
+  await expect(page.getByText("Criterio aplicado: Más rápida", { exact: true })).toBeVisible();
   await shot(page, "M08", info);
   await page.getByRole("button", { name: "Eliminar", exact: true }).click();
   await page.getByRole("button", { name: "Cancelar", exact: true }).click();

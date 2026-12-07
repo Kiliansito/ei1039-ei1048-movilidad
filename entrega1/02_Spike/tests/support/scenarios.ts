@@ -556,7 +556,9 @@ scenario("19-V", async (f) => {
   assert.equal(saved.name, "Camino a clase");
   assert.deepEqual(saved.geometry, p.routes[0].geometry);
   assert.equal(saved.distance, p.routes[0].distance);
+  assert.equal(saved.duration, p.routes[0].duration);
   assert.equal(saved.calculatedAt, p.routes[0].calculatedAt);
+  assert.deepEqual(saved.criterion, { requested: p.preference, applied: p.effectivePreference });
   assert.deepEqual(f.state().routes, [persisted(saved)]);
 });
 scenario("19-I", (f) =>
@@ -591,6 +593,7 @@ scenario("21-V", (f) => {
   assert.deepEqual(f.state().routes, [b]);
   assert.deepEqual(f.state().places, before.places);
   assert.deepEqual(f.state().vehicles, before.vehicles);
+  assert.deepEqual(f.state().preferences, before.preferences);
 });
 scenario("21-I", (f) => {
   const l = f.other();
@@ -607,7 +610,8 @@ scenario("22-V", (f) => {
     ["vehicles", vehicles],
     ["routes", routes],
   ] as const) {
-    f.app.favorite(f.u.id, kind, list[1].id!);
+    f.app.favorite(f.u.id, kind, list[1].id!, true);
+    f.app.favorite(f.u.id, kind, list[1].id!, true);
     const actual = f.repo.list(f.u.id, kind);
     assert.equal(actual[0].id, list[1].id);
     assert.equal(actual[0].favorite, true);
@@ -622,7 +626,8 @@ scenario("22-V", (f) => {
     ["vehicles", vehicles],
     ["routes", routes],
   ] as const) {
-    f.app.favorite(f.u.id, kind, list[1].id);
+    f.app.favorite(f.u.id, kind, list[1].id, false);
+    f.app.favorite(f.u.id, kind, list[1].id, false);
     const entries = f.repo.list(f.u.id, kind);
     assert.deepEqual(
       entries.map((x) => x.id),

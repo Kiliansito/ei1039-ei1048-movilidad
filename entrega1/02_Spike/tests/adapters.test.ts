@@ -83,6 +83,23 @@ test("Given provider outage When fetching prices Then missing values remain null
   });
   assert.equal((await p.current()).petrol, null);
 });
+test("Una respuesta de carburantes mal formada conserva el precio válido de REE", async () => {
+  const provider = new PublicPrices({
+    async json(url: string) {
+      if (url.includes("Carburantes")) return { ListaEESSPrecio: {} };
+      return {
+        included: [{
+          type: "Precio mercado spot",
+          attributes: { values: [{ value: 200, datetime: "2026-12-07" }] },
+        }],
+      };
+    },
+  });
+  const prices = await provider.current();
+  assert.equal(prices.petrol, null);
+  assert.equal(prices.diesel, null);
+  assert.equal(prices.electric, 0.2);
+});
 test("Given cache When requesting twice Then only one underlying call", async () => {
   let count = 0;
   const p = new CachedPrices({
